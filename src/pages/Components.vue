@@ -1,3 +1,99 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { GanttChart } from '../components/GanttChart'
+import type { GanttTask, GanttOptions } from '../components/GanttChart'
+
+const today = new Date()
+const addDays = (date: Date, days: number) => {
+  const result = new Date(date)
+  result.setDate(result.getDate() + days)
+  return result
+}
+
+const ganttTasks = ref<GanttTask[]>([
+  {
+    id: 1,
+    name: '需求分析与规划',
+    startDate: today,
+    endDate: addDays(today, 5),
+    progress: 1,
+    color: '#3b82f6'
+  },
+  {
+    id: 2,
+    name: 'UI/UX设计',
+    startDate: addDays(today, 3),
+    endDate: addDays(today, 12),
+    progress: 0.7,
+    color: '#10b981'
+  },
+  {
+    id: 3,
+    name: '前端开发',
+    startDate: addDays(today, 8),
+    endDate: addDays(today, 20),
+    progress: 0.4,
+    color: '#f59e0b'
+  },
+  {
+    id: 4,
+    name: '后端API开发',
+    startDate: addDays(today, 6),
+    endDate: addDays(today, 18),
+    progress: 0.5,
+    color: '#8b5cf6'
+  },
+  {
+    id: 5,
+    name: '集成测试',
+    startDate: addDays(today, 15),
+    endDate: addDays(today, 25),
+    progress: 0.1,
+    color: '#ef4444'
+  },
+  {
+    id: 6,
+    name: '文档编写',
+    startDate: addDays(today, 18),
+    endDate: addDays(today, 28),
+    progress: 0,
+    color: '#06b6d4'
+  },
+  {
+    id: 7,
+    name: '用户验收测试',
+    startDate: addDays(today, 22),
+    endDate: addDays(today, 30),
+    progress: 0,
+    color: '#ec4899'
+  },
+  {
+    id: 8,
+    name: '部署上线',
+    startDate: addDays(today, 28),
+    endDate: addDays(today, 32),
+    progress: 0,
+    color: '#84cc16'
+  }
+])
+
+const ganttOptions: Partial<GanttOptions> = {
+  rowHeight: 48,
+  headerHeight: 48,
+  taskBarHeight: 32,
+  columnWidth: 50,
+  snapInterval: 1440,
+  showProgress: true
+}
+
+const handleTaskUpdate = (task: GanttTask) => {
+  const index = ganttTasks.value.findIndex(t => t.id === task.id)
+  if (index !== -1) {
+    ganttTasks.value[index] = { ...ganttTasks.value[index], ...task }
+  }
+}
+</script>
+
 <template>
   <div class="components-page">
     <div class="container">
@@ -5,6 +101,68 @@
         <h1>组件库文档</h1>
         <p>完整的设计系统组件库和使用指南</p>
       </div>
+
+      <!-- 甘特图组件 -->
+      <section class="component-section">
+        <h2>甘特图 GanttChart</h2>
+        <p class="component-description">基于 Vue 3 + TypeScript 实现的轻量化甘特图组件，支持虚拟滚动、时间刻度计算和任务拖拽吸附。</p>
+        <div class="gantt-demo">
+          <GanttChart
+            :tasks="ganttTasks"
+            :options="ganttOptions"
+            :leftPanelWidth="350"
+            @taskUpdate="handleTaskUpdate"
+          />
+        </div>
+        <div class="code-example">
+          <pre><code>&lt;template&gt;
+  &lt;GanttChart
+    :tasks="tasks"
+    :options="options"
+    :leftPanelWidth="350"
+    @taskUpdate="handleTaskUpdate"
+  /&gt;
+&lt;/template&gt;
+
+&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { GanttChart } from '@/components/GanttChart'
+import type { GanttTask, GanttOptions } from '@/components/GanttChart'
+
+const tasks = ref&lt;GanttTask[]&gt;([
+  {
+    id: 1,
+    name: '需求分析',
+    startDate: new Date('2024-01-01'),
+    endDate: new Date('2024-01-07'),
+    progress: 1,
+    color: '#3b82f6'
+  },
+  {
+    id: 2,
+    name: 'UI设计',
+    startDate: new Date('2024-01-08'),
+    endDate: new Date('2024-01-20'),
+    progress: 0.6,
+    color: '#10b981'
+  }
+])
+
+const options: GanttOptions = {
+  rowHeight: 48,
+  headerHeight: 48,
+  taskBarHeight: 32,
+  columnWidth: 40,
+  snapInterval: 1440, // 1天 = 1440分钟
+  showProgress: true
+}
+
+const handleTaskUpdate = (task: GanttTask) =&gt; {
+  console.log('任务更新:', task)
+}
+&lt;/script&gt;</code></pre>
+        </div>
+      </section>
 
       <!-- 按钮组件 -->
       <section class="component-section">
@@ -268,5 +426,19 @@
   .demo-group {
     flex-direction: column;
   }
+}
+
+.gantt-demo {
+  height: 400px;
+  margin-bottom: var(--space-xl);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.component-description {
+  color: var(--gray-600);
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-base);
 }
 </style>
