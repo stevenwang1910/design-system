@@ -1,3 +1,7 @@
+<script setup>
+import GanttDemo from '../components/gantt/GanttDemo.vue'
+</script>
+
 <template>
   <div class="components-page">
     <div class="container">
@@ -5,6 +9,12 @@
         <h1>组件库文档</h1>
         <p>完整的设计系统组件库和使用指南</p>
       </div>
+
+      <!-- 甘特图组件 -->
+      <section class="component-section">
+        <h2>甘特图 Gantt Chart</h2>
+        <GanttDemo />
+      </section>
 
       <!-- 按钮组件 -->
       <section class="component-section">
@@ -269,4 +279,6 @@
     flex-direction: column;
   }
 }
+
+
 </style>
